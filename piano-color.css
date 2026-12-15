@@ -6,14 +6,15 @@
   border-radius: inherit;
   pointer-events: none;
   transition: background .15s;
+  z-index: 1;
 }
-.key > * { position: relative; z-index: 1; }
+.key > * { position: relative; z-index: 2; }
 
-/* Базовые (высветленные) */
+/* Базовые (вариант 1 — нежнее) */
 .key.tone-a::before { background: rgb(225, 215, 248); }
 .key.tone-b::before { background: rgb(250, 250, 195); }
 
-/* Выделенные */
+/* Выделенные (вариант 1 — нежнее) */
 .key.tone-a.marked::before { background: rgb(185, 155, 245); }
 .key.tone-b.marked::before { background: rgb(242, 235, 120); }
 
