@@ -1,5 +1,4 @@
 (function () {
-  // ---------- Раскладка ----------
   const BASE_LAYOUT = [
     ["B",  "Backquote",  "Ё"],
 
@@ -135,7 +134,6 @@
   renderKeyboard(document.getElementById("kb1"), kb1Notes);
   renderKeyboard(document.getElementById("kb2"), kb2Notes);
 
-  // ---------- Тулбар ----------
   const toggleBtn = document.getElementById("toggleNotes");
   toggleBtn.addEventListener("click", () => {
     const on = document.body.classList.toggle("show-notes");
@@ -143,7 +141,6 @@
     toggleBtn.classList.toggle("active", on);
   });
 
-  // ---------- Воспроизведение ----------
   const active = new Map();
   const highlight = (note, on) =>
     document.querySelectorAll(`.key[data-note="${note}"]`)
@@ -168,7 +165,6 @@
     el.addEventListener("pointerleave", up);
   });
 
-  // ---------- Клавиатура ----------
   const codeToNote = {};
   layout.forEach(([note, code]) => { if (!codeToNote[code]) codeToNote[code] = note; });
 
@@ -202,8 +198,4 @@
     active.clear();
     document.querySelectorAll(".key.active").forEach(el => el.classList.remove("active"));
   });
-
-  // ---------- Экспорт для модуля подцветки ----------
-  // piano-color.js использует window.__piano, если захочет
-  window.__piano = { layout };
 })();
