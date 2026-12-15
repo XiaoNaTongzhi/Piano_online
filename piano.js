@@ -3,18 +3,18 @@
   const BASE_LAYOUT = [
     ["B",  "Backquote",  "Ё"],
 
-    ["C",  "Tab",          "Tab"],
-    ["C#", "NumLock",      "NumLock"],
-    ["D",  "KeyQ",         "Й"],
-    ["D#", "NumpadDivide", "Num/"],
-    ["E",  "KeyW",         "Ц"],
-    ["F",  "KeyE",         "У"],
-    ["F#", "Digit4",       "4"],
-    ["G",  "KeyR",         "К"],
-    ["G#", "Digit5",       "5"],
-    ["A",  "KeyT",         "Е"],
-    ["A#", "Digit6",       "6"],
-    ["B",  "KeyY",         "Н"],
+    ["C",  "Tab",     "Tab"],
+    ["C#", "Digit1",  "1"],
+    ["D",  "KeyQ",    "Й"],
+    ["D#", "Digit2",  "2"],
+    ["E",  "KeyW",    "Ц"],
+    ["F",  "KeyE",    "У"],
+    ["F#", "Digit4",  "4"],
+    ["G",  "KeyR",    "К"],
+    ["G#", "Digit5",  "5"],
+    ["A",  "KeyT",    "Е"],
+    ["A#", "Digit6",  "6"],
+    ["B",  "KeyY",    "Н"],
 
     ["C",  "KeyU",        "Г"],
     ["C#", "Digit8",      "8"],
@@ -77,9 +77,10 @@
     7, 7, 7, 7, 7, 7,
   ];
 
-  // Классы высот: розово-сиреневый (A) и иссиня-фиолетовый (B)
-  const TONE_A = new Set(["F", "G", "A", "B", "C#", "D#"]);
-  const TONE_B = new Set(["B", "C", "D", "E", "F#", "G#"]);
+  // Чётные полутоны (0,2,4,6,8,10) → tone-a
+  // Нечётные полутоны (1,3,5,7,9,11) → tone-b
+  const TONE_A = new Set(["C", "D", "E", "F#", "G#", "A#"]);
+  const TONE_B = new Set(["C#", "D#", "F", "G", "A", "B"]);
 
   const range = document.body.dataset.range || "higher";
   const octaveShift = range === "lower" ? -1 : 0;
@@ -231,8 +232,7 @@
   const PREVENT = new Set([
     "Backspace", "Tab", "Enter", "NumpadEnter",
     "Slash", "Quote", "Backquote",
-    "NumpadDivide", "NumpadMultiply", "NumpadAdd",
-    "NumLock"
+    "NumpadDivide", "NumpadMultiply", "NumpadAdd"
   ]);
 
   window.addEventListener("keydown", (e) => {
