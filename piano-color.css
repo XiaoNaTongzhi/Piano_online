@@ -1,3 +1,4 @@
+/* Прозрачный цветовой слой (только при включённой подцветке) */
 .key::before {
   content: "";
   position: absolute;
@@ -8,8 +9,24 @@
 }
 .key > * { position: relative; z-index: 1; }
 
-.key.tone-a::before { background: rgb(217, 152, 217); }
-.key.tone-b::before { background: rgb(152, 178, 230); }
+/* Базовые (высветленные) */
+.key.tone-a::before { background: rgb(230, 220, 252); }   /* #E6DCFC — высветленный сиреневый */
+.key.tone-b::before { background: rgb(253, 253, 210); }   /* #FDFDD2 — высветленный жёлтый */
 
-.key.tone-a.marked::before { background: rgb(238, 80, 238); }
-.key.tone-b.marked::before { background: rgb(88, 132, 252); }
+/* Выделенные */
+.key.tone-a.marked::before { background: rgb(170, 144, 246); }  /* #AA90F6 — сиреневый */
+.key.tone-b.marked::before { background: rgb(247, 247, 146); }  /* #F7F792 — жёлтый */
+
+/* SVG внутри любой кнопки тулбара */
+.toolbar button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.toolbar button:has(svg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  line-height: 1;
+}
