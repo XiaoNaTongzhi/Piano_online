@@ -1,4 +1,3 @@
-/* Прозрачный цветовой слой (только при включённой подцветке) */
 .key::before {
   content: "";
   position: absolute;
@@ -9,24 +8,8 @@
 }
 .key > * { position: relative; z-index: 1; }
 
-/* Невыделенные (базовые) */
-.key.tone-a::before { background: rgb(217, 152, 217); }   /* #D998D9 — розовый */
-.key.tone-b::before { background: rgb(152, 178, 230); }   /* #98B2E6 — голубой */
+.key.tone-a::before { background: rgb(217, 152, 217); }
+.key.tone-b::before { background: rgb(152, 178, 230); }
 
-/* Выделенные (степень 4 — сильно насыщеннее) */
-.key.tone-a.marked::before { background: rgb(238, 80, 238); }   /* #EE50EE */
-.key.tone-b.marked::before { background: rgb(88, 132, 252); }   /* #5884FC */
-
-/* SVG внутри любой кнопки тулбара */
-.toolbar button svg {
-  display: block;
-  width: 18px;
-  height: 18px;
-}
-.toolbar button:has(svg) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px 10px;
-  line-height: 1;
-}
+.key.tone-a.marked::before { background: rgb(238, 80, 238); }
+.key.tone-b.marked::before { background: rgb(88, 132, 252); }
