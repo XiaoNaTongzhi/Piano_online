@@ -14,7 +14,7 @@
 .key.tone-b::before { background: rgb(253, 253, 210); }   /* #FDFDD2 — высветленный жёлтый */
 
 /* Выделенные */
-.key.tone-a.marked::before { background: rgb(170, 144, 246); }  /* #AA90F6 — сиреневый */
+.key.tone-a.marked::before { background: rgb(195, 175, 250); }  /* #AA90F6 — сиреневый */
 .key.tone-b.marked::before { background: rgb(247, 247, 146); }  /* #F7F792 — жёлтый */
 
 /* SVG внутри любой кнопки тулбара */
