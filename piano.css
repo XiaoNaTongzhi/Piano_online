@@ -44,6 +44,7 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   cursor: pointer;
   transition: background .05s;
   touch-action: none;
+  overflow: hidden;
 }
 .key.white {
   width: var(--white-w); height: var(--white-h);
