@@ -9,13 +9,13 @@
 }
 .key > * { position: relative; z-index: 1; }
 
-/* Розовый: база α 0.65, выделение α 0.85 */
-.key.tone-a::before { background: rgba(200, 100, 200, 0.65); }
-.key.tone-a.marked::before { background: rgba(200, 100, 200, 1); }
+/* Невыделенные (базовые) */
+.key.tone-a::before { background: rgb(217, 152, 217); }   /* #D998D9 — розовый */
+.key.tone-b::before { background: rgb(152, 178, 230); }   /* #98B2E6 — голубой */
 
-/* Голубой: база α 0.65, выделение α 0.85 */
-.key.tone-b::before { background: rgba(100, 140, 220, 0.65); }
-.key.tone-b.marked::before { background: rgba(100, 140, 220, 1); }
+/* Выделенные (степень 4 — сильно насыщеннее) */
+.key.tone-a.marked::before { background: rgb(238, 80, 238); }   /* #EE50EE */
+.key.tone-b.marked::before { background: rgb(88, 132, 252); }   /* #5884FC */
 
 /* SVG внутри любой кнопки тулбара */
 .toolbar button svg {
