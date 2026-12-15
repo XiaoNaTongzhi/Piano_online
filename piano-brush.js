@@ -1,24 +1,19 @@
 (function () {
   let markMode = false;
-  let brushBtn = null;
 
   function setMarkMode(on) {
     markMode = on;
-    if (brushBtn) brushBtn.classList.toggle("active", on);
+    const btn = document.getElementById("toggleBrush");
+    if (btn) btn.classList.toggle("active", on);
   }
 
-  function attach(btn) {
-    brushBtn = btn;
-    btn.addEventListener("click", () => {
-      setMarkMode(!markMode);
-    });
-  }
-
-  if (window.__brushBtn) {
-    attach(window.__brushBtn);
-  } else {
-    window.addEventListener("brush:ready", (e) => attach(e.detail), { once: true });
-  }
+  // Клик по кисточке — переключаем режим.
+  // Делегирование на document: работает, даже если кнопка создана позже.
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("#toggleBrush");
+    if (!btn) return;
+    setMarkMode(!markMode);
+  });
 
   window.addEventListener("brush:reset", () => setMarkMode(false));
 
