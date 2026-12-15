@@ -13,9 +13,9 @@
 .key.tone-a::before { background: rgb(230, 220, 252); }   /* #E6DCFC — сиреневый */
 .key.tone-b::before { background: rgb(250, 250, 170); }   /* #FAFAAA — жёлтый */
 
-/* Выделенные: сиреневый без изменений, жёлтый желтее */
+/* Выделенные: сиреневый без изменений, жёлтый на один шаг желтее */
 .key.tone-a.marked::before { background: rgb(170, 144, 246); }  /* #AA90F6 — сиреневый */
-.key.tone-b.marked::before { background: rgb(240, 240, 60); }   /* #F0F03C — жёлтый желтее */
+.key.tone-b.marked::before { background: rgb(240, 240, 80); }   /* #F0F050 — жёлтый, шаг −20 по синему */
 
 /* SVG внутри любой кнопки тулбара */
 .toolbar button svg {
