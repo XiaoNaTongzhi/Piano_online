@@ -105,33 +105,47 @@ body.show-notes .key .note-label { display: block; }
 .home-link:hover { opacity: 1; text-decoration: underline; }
 
 /* ---------- Цветовая подсветка ---------- */
-.key.white.tone-a { background: #f3e8f5; }   /* розово-сиреневый, бледный */
-.key.white.tone-b { background: #e6e8f7; }   /* иссиня-фиолетовый, бледный */
-.key.black.tone-a { background: #3a2a3d; }
-.key.black.tone-b { background: #2a2d44; }
+.key.white.tone-a { background: #e8c8ec; }
+.key.white.tone-b { background: #c8d0f0; }
+.key.black.tone-a { background: #4a2a52; }
+.key.black.tone-b { background: #2a2f5a; }
 
-.key.white.tone-a.marked { background: #d9a8e0; }
-.key.white.tone-b.marked { background: #9aa8e8; }
-.key.black.tone-a.marked { background: #7a4a85; }
-.key.black.tone-b.marked { background: #4a5aa8; }
+.key.white.tone-a.marked { background: #c97ad6; }
+.key.white.tone-b.marked { background: #7a8ae0; }
+.key.black.tone-a.marked { background: #8a4a96; }
+.key.black.tone-b.marked { background: #4a5ac0; }
 
-.key.white.tone-a:active, .key.white.tone-a.active { background: #c99ad0; }
-.key.white.tone-b:active, .key.white.tone-b.active { background: #8a98d8; }
-.key.black.tone-a:active, .key.black.tone-a.active { background: #5a3a65; }
-.key.black.tone-b:active, .key.black.tone-b.active { background: #3a4a88; }
+.key.white.tone-a:active, .key.white.tone-a.active { background: #b56ac2; }
+.key.white.tone-b:active, .key.white.tone-b.active { background: #5a6ad0; }
+.key.black.tone-a:active, .key.black.tone-a.active { background: #6a3a76; }
+.key.black.tone-b:active, .key.black.tone-b.active { background: #3a4aa0; }
 
 /* Кнопка-кисточка «Выделение» — появляется только при включённом цвете */
 .mark-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #2a2a32;
   color: #ccc;
   border: 1px solid #444;
   border-radius: 4px;
-  padding: 4px 10px;
-  font-size: 16px;
-  line-height: 1;
+  padding: 5px 10px;
   cursor: pointer;
-  transition: background .15s;
+  line-height: 1;
+  transition: background .15s, color .15s, border-color .15s;
 }
-.mark-btn:hover { background: #35353f; }
-.mark-btn.active-mode { background: #3a5a8a; border-color: #5a8aca; color: #fff; }
+.mark-btn:hover {
+  background: #35353f;
+  color: #fff;
+}
+.mark-btn.active-mode {
+  background: #3a5a8a;
+  border-color: #5a8aca;
+  color: #fff;
+}
+.mark-btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
 .mark-btn[hidden] { display: none; }
