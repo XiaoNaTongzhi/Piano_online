@@ -8,7 +8,6 @@ function unlockAudio() { audioContext.resume(); }
 window.addEventListener("pointerdown", unlockAudio, { once: true });
 window.addEventListener("keydown", unlockAudio, { once: true });
 
-// Диапазон берём из data-range: higher → B2–F7, lower → B1–F6
 const range = document.body.dataset.range || "higher";
 const octaveShift = range === "lower" ? -1 : 0;
 
@@ -32,11 +31,17 @@ const OCTAVES = [
 ];
 const allNotes = NOTES_BASE.map((p, i) => p + (OCTAVES[i] + octaveShift));
 
-const piano = SplendidGrandPiano(audioContext, {
-  notesToLoad: { notes: allNotes, velocityRange: [1, 127] }
-});
-await piano.ready;
-statusEl.textContent = "Готово. Играйте мышью, касанием или с клавиатуры.";
+let piano = null;
+try {
+  piano = SplendidGrandPiano(audioContext, {
+    notesToLoad: { notes: allNotes, velocityRange: [1, 127] }
+  });
+  await piano.ready;
+  statusEl.textContent = "Готово. Играйте мышью, касанием или с клавиатуры.";
+} catch (e) {
+  statusEl.textContent = "Ошибка загрузки звука: " + e.message;
+  console.error(e);
+}
 
-window.__noteOn = (note) => piano.start({ note, velocity: 80 });
-window.__noteOff = (note) => piano.stop({ note });
+window.__noteOn = (note) => { if (piano) piano.start({ note, velocity: 80 }); };
+window.__noteOff = (note) => { if (piano) piano.stop({ note }); };
