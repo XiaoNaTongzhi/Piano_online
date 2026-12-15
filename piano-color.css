@@ -5,7 +5,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  transition: background .15s;
+  transition: background .15s, filter .15s;
   z-index: 1;
 }
 .key > * { position: relative; z-index: 2; }
@@ -17,6 +17,25 @@
 /* Выделенные (вариант 1 — нежнее) */
 .key.tone-a.marked::before { background: rgb(185, 155, 245); }
 .key.tone-b.marked::before { background: rgb(242, 235, 120); }
+
+/* Рамка чёрных — на слое, поверх цвета */
+.key.black::before {
+  box-shadow: inset 0 0 0 1.5px #b7b7b7;
+}
+
+/* Нажатие — слой темнеет (базовое) */
+.key.tone-a:active::before,
+.key.tone-a.active::before { filter: brightness(0.85); }
+
+.key.tone-b:active::before,
+.key.tone-b.active::before { filter: brightness(0.85); }
+
+/* Нажатие на выделенную — ещё темнее */
+.key.tone-a.marked:active::before,
+.key.tone-a.marked.active::before { filter: brightness(0.75); }
+
+.key.tone-b.marked:active::before,
+.key.tone-b.marked.active::before { filter: brightness(0.75); }
 
 /* SVG внутри любой кнопки тулбара */
 .toolbar button svg {
