@@ -48,24 +48,24 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
 }
 .key.white {
   width: var(--white-w); height: var(--white-h);
-  background: #fafafa;
-  border: 1px solid #bbb;
-  border-radius: 0 0 4px 4px;
+  background: #f9f9f9;
+  border: 1px solid #b9b9b9;
+  border-radius: 0 0 5px 5px;
   color: #333;
   z-index: 1;
 }
-.key.white:active, .key.white.active { background: #d0d0d0; }
+.key.white:active, .key.white.active { background: #d1d1d1; }
 .key.black {
   position: absolute;
   top: 0;
   width: var(--black-w); height: var(--black-h);
-  background: #222;
-  border: 1px solid #000;
-  border-radius: 0 0 3px 3px;
+  background: #252525;
+  border: 1px solid #040404;
+  border-radius: 0 0 4px 4px;
   color: #eee;
   z-index: 2;
 }
-.key.black:active, .key.black.active { background: #555; }
+.key.black:active, .key.black.active { background: #525252; }
 
 .key .hint {
   font-size: var(--hint-size);
