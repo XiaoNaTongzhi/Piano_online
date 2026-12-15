@@ -77,11 +77,6 @@
     7, 7, 7, 7, 7, 7,
   ];
 
-  // Чётные полутоны (0,2,4,6,8,10) → tone-a
-  // Нечётные полутоны (1,3,5,7,9,11) → tone-b
-  const TONE_A = new Set(["C", "D", "E", "F#", "G#", "A#"]);
-  const TONE_B = new Set(["C#", "D#", "F", "G", "A", "B"]);
-
   const range = document.body.dataset.range || "higher";
   const octaveShift = range === "lower" ? -1 : 0;
 
@@ -90,7 +85,6 @@
     return [pitch + octave, code, hint];
   });
 
-  // ---------- Разделение на две клавиатуры ----------
   const joinPitch = "F" + (5 + octaveShift);
   const splitIdx = layout.findIndex((n, i) =>
     n[0] === joinPitch && layout.slice(0, i).some(x => x[0] === joinPitch)
@@ -112,16 +106,6 @@
     return Array.isArray(hint) ? hint.join("<br>") : hint;
   }
 
-  function pitchClass(note) {
-    return note.replace(/\d+$/, "");
-  }
-  function toneClass(note) {
-    const pc = pitchClass(note);
-    if (TONE_A.has(pc)) return "tone-a";
-    if (TONE_B.has(pc)) return "tone-b";
-    return "";
-  }
-
   function renderKeyboard(container, notes) {
     const whites = notes.filter(n => !isBlack(n[0]));
     const blacks = notes.filter(n => isBlack(n[0]));
@@ -132,7 +116,6 @@
       const el = document.createElement("div");
       el.className = "key white";
       el.dataset.note = note;
-      el.dataset.tone = toneClass(note);
       el.innerHTML = `<span class="note-label">${noteDisplayName(note)}</span><span class="hint">${hintToHTML(hint)}</span>`;
       container.appendChild(el);
     });
@@ -143,7 +126,6 @@
       const el = document.createElement("div");
       el.className = "key black";
       el.dataset.note = note;
-      el.dataset.tone = toneClass(note);
       el.style.left = `calc(${idx} * var(--white-w) + var(--white-w) - var(--black-w) / 2)`;
       el.innerHTML = `<span class="note-label">${noteDisplayName(note)}</span><span class="hint">${hintToHTML(hint)}</span>`;
       container.appendChild(el);
@@ -161,33 +143,7 @@
     toggleBtn.classList.toggle("active", on);
   });
 
-  const colorBtn = document.getElementById("toggleColor");
-  const markBtn = document.getElementById("toggleMark");
-  let colorOn = false;
-  let markMode = false;
-
-  colorBtn.addEventListener("click", () => {
-    colorOn = !colorOn;
-    colorBtn.textContent = colorOn ? "Убрать цвет" : "Добавить цвет";
-    colorBtn.classList.toggle("active-mode", colorOn);
-    markBtn.hidden = !colorOn;
-    if (!colorOn) {
-      markMode = false;
-      markBtn.classList.remove("active-mode");
-    }
-    document.querySelectorAll(".key").forEach(el => {
-      const tone = el.dataset.tone;
-      if (colorOn && tone) el.classList.add(tone);
-      else el.classList.remove("tone-a", "tone-b", "marked");
-    });
-  });
-
-  markBtn.addEventListener("click", () => {
-    markMode = !markMode;
-    markBtn.classList.toggle("active-mode", markMode);
-  });
-
-  // ---------- Обработчики клавиш ----------
+  // ---------- Воспроизведение ----------
   const active = new Map();
   const highlight = (note, on) =>
     document.querySelectorAll(`.key[data-note="${note}"]`)
@@ -195,19 +151,7 @@
 
   document.querySelectorAll(".key").forEach(el => {
     const note = el.dataset.note;
-
-    el.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-      if (!colorOn) return;
-      el.classList.toggle("marked");
-    });
-
     const down = (e) => {
-      if (markMode) {
-        e.preventDefault();
-        if (colorOn) el.classList.toggle("marked");
-        return;
-      }
       e.preventDefault();
       el.setPointerCapture?.(e.pointerId);
       window.__noteOn?.(note);
@@ -215,7 +159,6 @@
     };
     const up = (e) => {
       e.preventDefault();
-      if (markMode) return;
       window.__noteOff?.(note);
       highlight(note, false);
     };
@@ -259,4 +202,8 @@
     active.clear();
     document.querySelectorAll(".key.active").forEach(el => el.classList.remove("active"));
   });
+
+  // ---------- Экспорт для модуля подцветки ----------
+  // piano-color.js использует window.__piano, если захочет
+  window.__piano = { layout };
 })();
