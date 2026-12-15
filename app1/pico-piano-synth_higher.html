@@ -8,12 +8,11 @@
 </head>
 <body data-range="higher">
   <h1>Онлайн-пианино (синтез)</h1>
-    
   <div class="toolbar">
     <button id="toggleNotes">Показать ноты</button>
     <button id="toggleColor">Добавить цвет</button>
-    <button id="toggleMark" class="mark-btn" hidden title="Выделение">🖌</button>
   </div>
+  <div id="status">Загрузка…</div>
 
   <div class="row-wrap">
     <div class="row-title">Клавиатура 1 (B2 — F5)</div>
@@ -32,5 +31,7 @@
   <script src="https://unpkg.com/pico-piano-synth@0.4.1/dist/piano-synth-embedded.min.js"></script>
   <script type="module" src="../audio-synth.js"></script>
   <script src="../piano.js"></script>
+  <script src="../piano-color.js"></script>
+  <script src="../piano-brush.js"></script>
 </body>
 </html>
