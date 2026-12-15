@@ -10,12 +10,12 @@
 .key > * { position: relative; z-index: 1; }
 
 /* Базовые (высветленные) */
-.key.tone-a::before { background: rgb(230, 220, 252); }   /* #E6DCFC — высветленный сиреневый */
-.key.tone-b::before { background: rgb(253, 253, 210); }   /* #FDFDD2 — высветленный жёлтый */
+.key.tone-a::before { background: rgb(210, 200, 232); }  
+.key.tone-b::before { background: rgb(233, 233, 190); } 
 
 /* Выделенные */
-.key.tone-a.marked::before { background: rgb(215, 200, 252); }
-.key.tone-b.marked::before { background: rgb(247, 247, 146); }  /* #F7F792 — жёлтый */
+.key.tone-a.marked::before { background: rgb(195, 180, 232); }
+.key.tone-b.marked::before { background: rgb(227, 227, 126); } 
 
 /* SVG внутри любой кнопки тулбара */
 .toolbar button svg {
