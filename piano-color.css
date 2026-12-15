@@ -1,0 +1,17 @@
+/* Подцветка: бледные оттенки по чётности полутона */
+.key.white.tone-a { background: #e8c8ec; }
+.key.white.tone-b { background: #c8d0f0; }
+.key.black.tone-a { background: #4a2a52; }
+.key.black.tone-b { background: #2a2f5a; }
+
+/* Насыщенные — при выделении правым кликом */
+.key.white.tone-a.marked { background: #c97ad6; }
+.key.white.tone-b.marked { background: #7a8ae0; }
+.key.black.tone-a.marked { background: #8a4a96; }
+.key.black.tone-b.marked { background: #4a5ac0; }
+
+/* Активная (нажатая) клавиша с цветом */
+.key.white.tone-a:active, .key.white.tone-a.active { background: #b56ac2; }
+.key.white.tone-b:active, .key.white.tone-b.active { background: #5a6ad0; }
+.key.black.tone-a:active, .key.black.tone-a.active { background: #6a3a76; }
+.key.black.tone-b:active, .key.black.tone-b.active { background: #3a4aa0; }
