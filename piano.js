@@ -1,21 +1,20 @@
 (function () {
   // ---------- Раскладка ----------
-  // higher: B2–F7, lower: B1–F6 (сдвиг на -12 полутонов)
   const BASE_LAYOUT = [
     ["B",  "Backquote",  "Ё"],
 
-    ["C",  "Tab",        "Tab"],
-    ["C#", "Digit1",     "1"],
-    ["D",  "KeyQ",       "Й"],
-    ["D#", "Digit2",     "2"],
-    ["E",  "KeyW",       "Ц"],
-    ["F",  "KeyE",       "У"],
-    ["F#", "Digit4",     "4"],
-    ["G",  "KeyR",       "К"],
-    ["G#", "Digit5",     "5"],
-    ["A",  "KeyT",       "Е"],
-    ["A#", "Digit6",     "6"],
-    ["B",  "KeyY",       "Н"],
+    ["C",  "Tab",          "Tab"],
+    ["C#", "NumLock",      "NumLock"],
+    ["D",  "KeyQ",         "Й"],
+    ["D#", "NumpadDivide", "Num/"],
+    ["E",  "KeyW",         "Ц"],
+    ["F",  "KeyE",         "У"],
+    ["F#", "Digit4",       "4"],
+    ["G",  "KeyR",         "К"],
+    ["G#", "Digit5",       "5"],
+    ["A",  "KeyT",         "Е"],
+    ["A#", "Digit6",       "6"],
+    ["B",  "KeyY",         "Н"],
 
     ["C",  "KeyU",        "Г"],
     ["C#", "Digit8",      "8"],
@@ -67,17 +66,20 @@
     ["F",  "NumpadEnter", "Enter"],
   ];
 
-  // Октавы: higher начинается с B2, lower — с B1
   const OCTAVE_SEQ = [
-    2, // B2
+    2,
     3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
     4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
     5, 5, 5, 5, 5, 5,
-    5, // F5 (стык)
+    5,
     5, 5, 5, 5, 5, 5,
     6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
     7, 7, 7, 7, 7, 7,
   ];
+
+  // Классы высот: розово-сиреневый (A) и иссиня-фиолетовый (B)
+  const TONE_A = new Set(["F", "G", "A", "B", "C#", "D#"]);
+  const TONE_B = new Set(["B", "C", "D", "E", "F#", "G#"]);
 
   const range = document.body.dataset.range || "higher";
   const octaveShift = range === "lower" ? -1 : 0;
@@ -88,7 +90,6 @@
   });
 
   // ---------- Разделение на две клавиатуры ----------
-  // Стык: вторая F нужного диапазона (F5 для higher, F4 для lower)
   const joinPitch = "F" + (5 + octaveShift);
   const splitIdx = layout.findIndex((n, i) =>
     n[0] === joinPitch && layout.slice(0, i).some(x => x[0] === joinPitch)
@@ -110,6 +111,16 @@
     return Array.isArray(hint) ? hint.join("<br>") : hint;
   }
 
+  function pitchClass(note) {
+    return note.replace(/\d+$/, "");
+  }
+  function toneClass(note) {
+    const pc = pitchClass(note);
+    if (TONE_A.has(pc)) return "tone-a";
+    if (TONE_B.has(pc)) return "tone-b";
+    return "";
+  }
+
   function renderKeyboard(container, notes) {
     const whites = notes.filter(n => !isBlack(n[0]));
     const blacks = notes.filter(n => isBlack(n[0]));
@@ -120,6 +131,7 @@
       const el = document.createElement("div");
       el.className = "key white";
       el.dataset.note = note;
+      el.dataset.tone = toneClass(note);
       el.innerHTML = `<span class="note-label">${noteDisplayName(note)}</span><span class="hint">${hintToHTML(hint)}</span>`;
       container.appendChild(el);
     });
@@ -130,6 +142,7 @@
       const el = document.createElement("div");
       el.className = "key black";
       el.dataset.note = note;
+      el.dataset.tone = toneClass(note);
       el.style.left = `calc(${idx} * var(--white-w) + var(--white-w) - var(--black-w) / 2)`;
       el.innerHTML = `<span class="note-label">${noteDisplayName(note)}</span><span class="hint">${hintToHTML(hint)}</span>`;
       container.appendChild(el);
@@ -139,6 +152,7 @@
   renderKeyboard(document.getElementById("kb1"), kb1Notes);
   renderKeyboard(document.getElementById("kb2"), kb2Notes);
 
+  // ---------- Тулбар ----------
   const toggleBtn = document.getElementById("toggleNotes");
   toggleBtn.addEventListener("click", () => {
     const on = document.body.classList.toggle("show-notes");
@@ -146,6 +160,33 @@
     toggleBtn.classList.toggle("active", on);
   });
 
+  const colorBtn = document.getElementById("toggleColor");
+  const markBtn = document.getElementById("toggleMark");
+  let colorOn = false;
+  let markMode = false;
+
+  colorBtn.addEventListener("click", () => {
+    colorOn = !colorOn;
+    colorBtn.textContent = colorOn ? "Убрать цвет" : "Добавить цвет";
+    colorBtn.classList.toggle("active-mode", colorOn);
+    markBtn.hidden = !colorOn;
+    if (!colorOn) {
+      markMode = false;
+      markBtn.classList.remove("active-mode");
+    }
+    document.querySelectorAll(".key").forEach(el => {
+      const tone = el.dataset.tone;
+      if (colorOn && tone) el.classList.add(tone);
+      else el.classList.remove("tone-a", "tone-b", "marked");
+    });
+  });
+
+  markBtn.addEventListener("click", () => {
+    markMode = !markMode;
+    markBtn.classList.toggle("active-mode", markMode);
+  });
+
+  // ---------- Обработчики клавиш ----------
   const active = new Map();
   const highlight = (note, on) =>
     document.querySelectorAll(`.key[data-note="${note}"]`)
@@ -153,7 +194,19 @@
 
   document.querySelectorAll(".key").forEach(el => {
     const note = el.dataset.note;
+
+    el.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      if (!colorOn) return;
+      el.classList.toggle("marked");
+    });
+
     const down = (e) => {
+      if (markMode) {
+        e.preventDefault();
+        if (colorOn) el.classList.toggle("marked");
+        return;
+      }
       e.preventDefault();
       el.setPointerCapture?.(e.pointerId);
       window.__noteOn?.(note);
@@ -161,6 +214,7 @@
     };
     const up = (e) => {
       e.preventDefault();
+      if (markMode) return;
       window.__noteOff?.(note);
       highlight(note, false);
     };
@@ -170,13 +224,15 @@
     el.addEventListener("pointerleave", up);
   });
 
+  // ---------- Клавиатура ----------
   const codeToNote = {};
   layout.forEach(([note, code]) => { if (!codeToNote[code]) codeToNote[code] = note; });
 
   const PREVENT = new Set([
     "Backspace", "Tab", "Enter", "NumpadEnter",
     "Slash", "Quote", "Backquote",
-    "NumpadDivide", "NumpadMultiply", "NumpadAdd"
+    "NumpadDivide", "NumpadMultiply", "NumpadAdd",
+    "NumLock"
   ]);
 
   window.addEventListener("keydown", (e) => {
