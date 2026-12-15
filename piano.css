@@ -6,7 +6,7 @@
   --hint-size: 13px;
   --hint-color: #555;
   --note-size: 10px;
-  --note-color: #999;
+  --note-color: #555;
 }
 * { box-sizing: border-box; }
 body {
