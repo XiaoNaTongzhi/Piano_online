@@ -60,7 +60,7 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   top: 0;
   width: var(--black-w); height: var(--black-h);
   background: #282828;
-  border: 1px solid #b7b7b7;
+  border: 2px solid #b7b7b7;
   border-top: none;
   border-radius: 0 0 5px 5px;
   color: #eee;
