@@ -9,11 +9,11 @@
 }
 .key > * { position: relative; z-index: 1; }
 
-/* Розовый слой: базовый — α 0.65, выделение — плотнее (0.85) */
+/* Розовый: база α 0.65, выделение α 0.85 */
 .key.tone-a::before { background: rgba(200, 100, 200, 0.65); }
 .key.tone-a.marked::before { background: rgba(200, 100, 200, 0.85); }
 
-/* Голубой слой: базовый — α 0.65, выделение — плотнее (0.85) */
+/* Голубой: база α 0.65, выделение α 0.85 */
 .key.tone-b::before { background: rgba(100, 140, 220, 0.65); }
 .key.tone-b.marked::before { background: rgba(100, 140, 220, 0.85); }
 
