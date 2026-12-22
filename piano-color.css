@@ -10,11 +10,12 @@
 }
 .key > * { position: relative; z-index: 2; }
 
-/* Базовые */
-.key.tone-a::before { background: rgb(232, 170, 215); }   /* розово-пурпурный, средняя насыщенность */
-.key.tone-b::before { background: rgb(198, 170, 235); }   /* сиренево-фиолетовый, средняя насыщенность */
 
-/* Выделенные */
+/* Базовые — производные от выделенных (осветление ~55%) */
+.key.tone-a::before { background: rgb(230, 185, 212); }   /* из rgb(200,100,160) */
+.key.tone-b::before { background: rgb(178, 165, 199); }   /* из rgb(85,55,130) */
+
+/* Выделенные — без изменений */
 .key.tone-a.marked::before { background: rgb(200, 100, 160); }   /* пурпурно-розовый */
 .key.tone-b.marked::before { background: rgb(85, 55, 130); }     /* тёмно-фиолетовый */
 
