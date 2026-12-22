@@ -10,13 +10,13 @@
 }
 .key > * { position: relative; z-index: 2; }
 
-/* Базовые (вариант 1 — нежнее) */
-.key.tone-a::before { background: rgb(225, 215, 248); }
-.key.tone-b::before { background: rgb(250, 250, 195); }
+/* Базовые (заметно цветные) */
+.key.tone-a::before { background: rgb(200, 185, 245); }
+.key.tone-b::before { background: rgb(245, 242, 155); }
 
-/* Выделенные (вариант 1 — нежнее) */
-.key.tone-a.marked::before { background: rgb(185, 155, 245); }
-.key.tone-b.marked::before { background: rgb(242, 235, 120); }
+/* Выделенные (заметно насыщеннее) */
+.key.tone-a.marked::before { background: rgb(140, 100, 240); }
+.key.tone-b.marked::before { background: rgb(255, 245, 20); }
 
 /* Рамка чёрных — на слое, поверх цвета */
 .key.black::before {
