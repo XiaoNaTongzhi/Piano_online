@@ -47,6 +47,7 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   overflow: hidden;
   border: 1px solid 888;
   border-radius: 0 0 6px 6px;
+  border-top: none;
 }
 .key.white {
   width: var(--white-w); height: var(--white-h);
