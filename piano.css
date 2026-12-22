@@ -45,24 +45,22 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   transition: background .05s;
   touch-action: none;
   overflow: hidden;
+  border: 1px solid #b7b7b7;
+  border-radius: 0 0 6px 6px;
 }
 .key.white {
   width: var(--white-w); height: var(--white-h);
   background: #f8f8f8;
-  border: 1px solid #b7b7b7;
-  border-radius: 0 0 6px 6px;
   color: #333;
   z-index: 1;
 }
 .key.white:active, .key.white.active { background: #d2d2d2; }
+
 .key.black {
   position: absolute;
   top: 0;
   width: var(--black-w); height: var(--black-h);
   background: #282828;
-  border: 1px solid 777;
-  border-top: none;
-  border-radius: 0 0 5px 5px;
   color: #eee;
   z-index: 2;
 }
