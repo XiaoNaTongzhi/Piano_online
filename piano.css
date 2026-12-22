@@ -52,7 +52,7 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   background: #f8f8f8;
   color: #333;
   z-index: 1;
-  border: 1px solid 888;
+  border: 1px solid #888;
   border-radius: 0 0 6px 6px;
   border-top: none;
 }
