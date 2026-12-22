@@ -4,7 +4,7 @@
   --black-w: 38px;
   --black-h: 125px;
   --hint-size: 13px;
-  --hint-color: #555;
+  --hint-color: #999;
   --note-size: 10px;
   --note-color: #555;
 }
@@ -77,7 +77,6 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   line-height: 1.15;
   text-align: center;
 }
-.key.black .hint { font-size: 12px; color: #bbb; }
 
 .key .note-label {
   display: none;
