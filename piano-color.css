@@ -12,13 +12,13 @@
 
 
 
-/* Базовые — разведены по оттенку и светлоте, но оба светлые и мягкие */
-.key.tone-a::before { background: rgb(245, 190, 205); }   /* тёплый розово-персиковый  (hue ~350°, L ~85%) */
-.key.tone-b::before { background: rgb(170, 200, 240); }   /* холодный голубовато-сиреневый (hue ~215°, L ~80%) */
+/* Базовые */
+.key.tone-a::before { background: rgb(242, 215, 242); }   /* светло-пурпурный */
+.key.tone-b::before { background: rgb(225, 205, 245); }   /* светло-фиолетовый */
 
-/* Выделенные — без изменений */
-.key.tone-a.marked::before { background: rgb(200, 100, 160); }   /* пурпурно-розовый */
-.key.tone-b.marked::before { background: rgb(85, 55, 130); }     /* тёмно-фиолетовый */
+/* Выделенные */
+.key.tone-a.marked::before { background: rgb(230, 0, 230); }     /* #E600E6 */
+.key.tone-b.marked::before { background: rgb(102, 0, 102); }     /* #660066 */
 
 /* Рамка чёрных — на слое, поверх цвета */
 .key.black::before {
