@@ -17,13 +17,9 @@
 .key.tone-b::before { background: rgb(225, 205, 245); }   /* светло-фиолетовый */
 
 /* Выделенные */
-.key.tone-a.marked::before { background: rgb(230, 0, 230); }     /* #E600E6 */
-.key.tone-b.marked::before { background: rgb(102, 0, 102); }     /* #660066 */
+.key.tone-a.marked::before { background: rgb(200, 100, 160); }   /* пурпурно-розовый */
+.key.tone-b.marked::before { background: rgb(85, 55, 130); }     /* тёмно-фиолетовый */
 
-/* Рамка чёрных — на слое, поверх цвета */
-.key.black::before {
-  box-shadow: inset 0 0 0 1.5px #b7b7b7;
-}
 
 /* Нажатие — слой темнеет (базовое) */
 .key.tone-a:active::before,
