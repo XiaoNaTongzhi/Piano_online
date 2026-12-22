@@ -34,6 +34,7 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   user-select: none;
   -webkit-user-select: none;
 }
+
 .key {
   position: relative;
   display: flex;
@@ -45,6 +46,9 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   transition: background .05s;
   touch-action: none;
   overflow: hidden;
+  border: 1px solid #999;
+  border-radius: 0 0 6px 6px;
+  border-top: none;
 
 }
 .key.white {
@@ -52,9 +56,6 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   background: #f8f8f8;
   color: #333;
   z-index: 1;
-  border: 1px solid #b7b7b7;
-  border-radius: 0 0 6px 6px;
-  border-top: none;
 }
 .key.white:active, .key.white.active { background: #d2d2d2; }
 
@@ -65,9 +66,6 @@ h1 { font-size: 15px; font-weight: 500; color: #888; margin: 0; }
   background: #282828;
   color: #eee;
   z-index: 2;
-  border: 1px solid #b7b7b7;
-  border-radius: 0 0 6px 6px;
-  border-top: none;
 }
 .key.black:active, .key.black.active { background: #4f4f4f; }
 
