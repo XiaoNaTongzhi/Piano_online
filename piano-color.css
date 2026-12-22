@@ -11,8 +11,8 @@
 .key > * { position: relative; z-index: 2; }
 
 /* Базовые */
-.key.tone-a::before { background: rgb(242, 215, 242); }   /* светло-пурпурный */
-.key.tone-b::before { background: rgb(225, 205, 245); }   /* светло-фиолетовый */
+.key.tone-a::before { background: rgb(232, 170, 215); }   /* розово-пурпурный, средняя насыщенность */
+.key.tone-b::before { background: rgb(198, 170, 235); }   /* сиренево-фиолетовый, средняя насыщенность */
 
 /* Выделенные */
 .key.tone-a.marked::before { background: rgb(200, 100, 160); }   /* пурпурно-розовый */
